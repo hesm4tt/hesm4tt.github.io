@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>matt's apps</title>
+<meta name="description" content="Apps and projects by matt (hesm4tt): iPhone apps, desktop tools and Roblox projects, all open source on GitHub.">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:17px/1.45 system-ui,-apple-system,"SF Pro Text",sans-serif;color:#0b2a4a;overflow-x:clip;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(110% 70% at 15% 0%,#f2faff 0%,transparent 60%),radial-gradient(90% 70% at 100% 100%,#7cc4f2 0%,transparent 65%),linear-gradient(170deg,#dcefff,#b9e0fb 50%,#8fcbf3)}
+a{color:inherit}h1,h2,h3{margin:0}
+.screen{min-height:100%;max-width:620px;margin:0 auto;display:flex;flex-direction:column;padding:14px 22px 22px}
+.status{display:flex;justify-content:space-between;font-weight:600;font-size:15px;padding:4px 10px}
+.hello{padding:34px 10px 26px}
+.hello h1{font-size:clamp(32px,7vw,44px);letter-spacing:-.03em;line-height:1.05}
+.hello p{margin:8px 0 0;font-size:17px;color:#2b4d6e;max-width:26em}
+.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px;padding:0 6px;align-content:start;flex:1}
+.app{display:flex;flex-direction:column;align-items:center;gap:7px;border:0;background:none;color:#0b2a4a;font:500 13px system-ui,sans-serif;cursor:pointer;padding:0;text-align:center}
+.app .ic{width:100%;max-width:84px;aspect-ratio:1;border-radius:23%;overflow:hidden;box-shadow:0 8px 18px rgba(20,70,120,.22);transition:transform .12s ease-out,filter .12s}
+.app:active .ic{transform:scale(.9);filter:brightness(.85)}
+.app .ic img,.app .ic .mono{width:100%;height:100%;display:grid}
+.app span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mono{place-items:center;color:#1d1d1f;font-weight:700;font-size:26px}
+.dots{display:flex;justify-content:center;gap:8px;margin:18px 0 14px}.dots i{width:7px;height:7px;border-radius:50%;background:#0b2a4a}
+.dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:14px 16px;border-radius:32px;background:rgba(255,255,255,.45);backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);border:1px solid rgba(255,255,255,.7)}
+.dock .app span:last-child{display:none}
+.glyph{width:100%;height:100%;display:grid;place-items:center;background:#fff;color:#1d1d1f}
+.glyph svg{width:52%;height:52%}
+
+/* the opened app: one panel that grows out of the tapped icon */
+.panel{position:fixed;z-index:10;overflow:hidden;background:#fff;color:#1d1d1f;border-radius:30px;box-shadow:0 30px 80px rgba(20,60,110,.35);visibility:hidden;transform-origin:0 0;touch-action:none}
+.panel .cover{position:absolute;inset:0;pointer-events:none}
+.panel .cover img,.panel .cover .mono{width:100%;height:100%;object-fit:cover;display:grid}
+.pin{position:absolute;inset:0;overflow:auto;padding:0 0 28px;touch-action:pan-y}
+.band{padding:56px 26px 26px;color:#fff;background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 50%,#000))}
+.band .ic{width:96px;height:96px;border-radius:23%;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.3);margin-bottom:18px}
+.band .ic img,.band .ic .mono{width:100%;height:100%;display:grid}
+.band h2{font-size:32px;letter-spacing:-.025em;line-height:1.05}
+.band .meta{opacity:.88;font-size:15px;margin-top:6px}
+.body{padding:22px 26px}
+.body p{margin:0 0 22px;font-size:18px;color:#3a3a3c}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:14px;background:#f0f0f3;color:#1d1d1f;text-decoration:none;font-weight:600}
+.btn.main{background:#1d1d1f;color:#fff}
+.btn:active{transform:scale(.96)}
+.home{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:140px;height:5px;border-radius:3px;background:rgba(0,0,0,.28)}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.25);color:#fff;font-size:18px;cursor:pointer;z-index:2}
+.hint{text-align:center;font-size:13px;color:#8e8e93;margin-top:26px}
+:focus-visible{outline:3px solid #0b2a4a;outline-offset:3px}.panel :focus-visible{outline-color:#1d1d1f}
+@media(max-height:720px){.hello{padding:16px 10px 16px}.apps{gap:18px 16px}}
+@media(prefers-reduced-transparency:reduce){.dock{background:#eef7ff;backdrop-filter:none}}
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="status"><span id="clock"></span><span>hesm4tt</span></div>
+  <div class="hello">
+    <h1>matt's home screen</h1>
+    <p>Every app here is one I built. Tap one to open it, swipe it down to close.</p>
+  </div>
+  <div class="apps" id="apps"></div>
+  <div class="dots"><i></i></div>
+  <nav class="dock" id="dock"></nav>
+</div>
+<section class="panel" id="panel" role="dialog" aria-modal="true"><div class="cover" id="cover"></div><button class="x" id="x" aria-label="Close">✕</button><div class="pin" id="pin"></div><div class="home"></div></section>
+
+<script src="projects.js"></script>
+<script src="fluid.js"></script>
+<script>
+{
+  const { Spring, project, Tracker, esc, art, actions, projects } = Fluid;
+  const $ = id => document.getElementById(id);
+  const tick = () => $('clock').textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  tick(); setInterval(tick, 15000);
+
+  const appBtn = p => `<button class="app" data-id="${esc(p.id)}" aria-label="${esc(p.name)}"><span class="ic">${art(p)}</span><span>${esc(p.name)}</span></button>`;
+  $('apps').innerHTML = projects.map(appBtn).join('');
+  const gh = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
+  const feat = projects.filter(p => p.featured).slice(0, 3);
+  $('dock').innerHTML = `<a class="app" href="https://github.com/hesm4tt" target="_blank" rel="noopener" aria-label="GitHub profile"><span class="ic"><span class="glyph">${gh}</span></span><span>GitHub</span></a>` + feat.map(appBtn).join('');
+
+  const panel = $('panel'), cover = $('cover'), pin = $('pin');
+  let src = null, dst = null, opener = null;
+  const target = () => { const w = Math.min(innerWidth, 480), h = innerWidth <= 560 ? innerHeight : Math.min(innerHeight - 40, 780); return { x: (innerWidth - w) / 2, y: (innerHeight - h) / 2, w, h, r: innerWidth <= 560 ? 0 : 30 }; };
+  const p = new Spring(0, { damping: 1, response: 0.42, epsilon: 0.001 });
+  let dragY = 0;
+  p.on(v => {
+    if (!src) return;
+    const s = src, d = dst;
+    const sx = (s.w + (d.w - s.w) * v) / d.w, sy = (s.h + (d.h - s.h) * v) / d.h;
+    const x = s.x + (d.x - s.x) * v, y = s.y + (d.y - s.y) * v + dragY;
+    panel.style.transform = `translate(${x}px,${y}px) scale(${sx},${sy})`;
+    panel.style.borderRadius = `${(s.w * .23 + (d.r - s.w * .23) * v) / Math.max(sx, .01)}px / ${(s.w * .23 + (d.r - s.w * .23) * v) / Math.max(sy, .01)}px`;
+    cover.style.opacity = Math.max(0, 1 - v * 2.2);
+    pin.style.opacity = $('x').style.opacity = Math.max(0, Math.min(1, (v - .45) * 2.2));
+    opener && (opener.querySelector('.ic').style.opacity = v > 0.001 ? 0 : 1);
+  });
+
+  function open(id, el) {
+    const pr = projects.find(x => x.id === id); if (!pr) return;
+    opener = el; const r = el.querySelector('.ic').getBoundingClientRect();
+    src = { x: r.left, y: r.top, w: r.width, h: r.height }; dst = target(); dragY = 0;
+    Object.assign(panel.style, { left: 0, top: 0, width: dst.w + 'px', height: dst.h + 'px', visibility: 'visible' });
+    cover.innerHTML = art(pr);
+    pin.innerHTML = `<div class="band" style="--c:${esc(pr.color)}"><div class="ic">${art(pr)}</div><h2>${esc(pr.name)}</h2><div class="meta">${esc(pr.platforms.join(' · '))} · ${esc(pr.stack)}${pr.status ? ' · ' + esc(pr.status) : ''}</div></div><div class="body"><p>${esc(pr.tagline)}</p><div class="acts">${actions(pr)}</div><div class="hint">Swipe down or press Escape to go home</div></div>`;
+    pin.scrollTop = 0;
+    p.to(1, { damping: .88, response: .42 }); $('x').focus({ preventScroll: true });
+  }
+  function close(velocity) {
+    const el = opener;
+    p.to(0, { damping: 1, response: .36, velocity, done: () => { panel.style.visibility = 'hidden'; el && (el.querySelector('.ic').style.opacity = 1); el && el.focus({ preventScroll: true }); } });
+    dragY = 0;
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('button.app'); if (b) open(b.dataset.id, b); });
+  $('x').onclick = () => close();
+  addEventListener('keydown', e => { if (e.key === 'Escape' && p.target === 1) close(); });
+
+  // swipe down to go home: the panel shrinks with the finger, and a flick sends it back to its icon
+  const tr = new Tracker(); let drag = null;
+  panel.addEventListener('pointerdown', e => {
+    if (e.target.closest('a,button') || pin.scrollTop > 0) return;
+    drag = { y: e.clientY, active: false }; tr.pts = []; tr.add(0, e.clientY);
+  });
+  panel.addEventListener('pointermove', e => {
+    if (!drag) return; const dy = e.clientY - drag.y; tr.add(0, e.clientY);
+    if (!drag.active) { if (dy < 10) return; drag.active = true; panel.setPointerCapture(e.pointerId); p.stop(); }
+    p.set(Math.max(0.35, 1 - dy / (dst.h * 1.4)));
+  });
+  const up = () => {
+    if (!drag) return; const was = drag.active; drag = null; if (!was) return;
+    const vy = tr.velocity().y, rest = (1 - p.x) * dst.h * 1.4 + project(vy);
+    rest > dst.h * 0.22 ? close(-vy / (dst.h * 1.4)) : p.to(1, { damping: .8, response: .3, velocity: -vy / (dst.h * 1.4) });
+  };
+  panel.addEventListener('pointerup', up); panel.addEventListener('pointercancel', up);
+  addEventListener('resize', () => { if (p.target === 1) { dst = target(); Object.assign(panel.style, { width: dst.w + 'px', height: dst.h + 'px' }); p.emit(); } });
+}
+</script>
+</body>
+</html>
