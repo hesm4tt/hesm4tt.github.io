@@ -167,16 +167,16 @@ window.PROJECTS = [
   {
     "id": "cubs",
     "name": "iOS on Pixel",
-    "tagline": "An experimental iOS 16.5 port for the Pixel 11, shared as a research source snapshot for people exploring related devices.",
+    "tagline": "An experimental iOS 16.5 port for the Pixel 11 that runs Apple's XNU kernel beside a live Android, boots to the home screen and runs apps.",
     "platforms": [
       "Research"
     ],
     "stack": "C · XNU",
     "icon": "",
     "color": "#8f9aa8",
-    "status": "Archived",
+    "status": "Research prototype",
     "site": "",
-    "repo": "https://github.com/hesm4tt/ios-cubs-port",
+    "repo": "https://github.com/hesm4tt/ios-cubs",
     "links": [],
     "featured": false
   }
