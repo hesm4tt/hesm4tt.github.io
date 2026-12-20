@@ -1,10 +1,10 @@
 # hesm4tt.github.io
 
-A showcase of the apps and projects I've published on GitHub, laid out like an iPhone home screen. Tap an icon to open an app's card with its site, source and downloads; swipe it down to close.
+A showcase of the apps, tools and experiments I've published on GitHub, laid out like an iPhone home screen. Tap an icon to open its card with its site, source and downloads; swipe it down to close.
 
 Live at <https://hesm4tt.github.io/>.
 
-## Add or change an app
+## Add or change a project
 
 Everything on the page comes from [`projects.js`](projects.js). Copy one block, change its fields and commit. The order in the file is the order on the screen; the first three apps marked `"featured": true` also sit in the dock.
 
@@ -12,7 +12,7 @@ Everything on the page comes from [`projects.js`](projects.js). Copy one block, 
 | --- | --- |
 | `id` | Short unique name, letters and dashes |
 | `name` | Label under the icon and title of the card |
-| `tagline` | One or two sentences about the app |
+| `tagline` | One or two sentences about it |
 | `platforms` | For example `["iOS"]` or `["macOS", "Windows"]` |
 | `stack` | Main language or tech |
 | `icon` | Square image in `assets/icons/`, or `""` to show initials |
