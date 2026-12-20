@@ -128,6 +128,32 @@ window.PROJECTS = [
     "featured": false
   },
   {
+    "id": "tikutils",
+    "name": "TikUtils Studio",
+    "tagline": "A glassy desktop workspace for TikUtils: patch videos before upload, inspect a public TikTok video's details and download its available streams.",
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "stack": "Python · Qt",
+    "icon": "",
+    "color": "#ff4b70",
+    "status": "Experimental",
+    "site": "https://hesm4tt.github.io/tikutils-studio/",
+    "repo": "https://github.com/hesm4tt/tikutils-studio",
+    "links": [
+      {
+        "label": "Windows",
+        "url": "https://github.com/hesm4tt/tikutils-studio/releases/download/v0.1.0/TikUtils-Studio.exe"
+      },
+      {
+        "label": "macOS",
+        "url": "https://github.com/hesm4tt/tikutils-studio/releases/download/v0.1.0/TikUtils-Studio-macOS-fixed.zip"
+      }
+    ],
+    "featured": false
+  },
+  {
     "id": "romacshade",
     "name": "RoMacShade",
     "tagline": "ReShade-style post-processing for Roblox on macOS and iOS, with presets, effect packs and install guides.",
